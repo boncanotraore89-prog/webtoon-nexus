@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100d18">
+<title>WEBTOON NEXUS — Bibliothèque</title>
+<style>
+:root{--bg:#100d18;--panel:#191525;--panel2:#211b30;--text:#f7f3ff;--muted:#aaa1bb;--accent:#a78bfa;--line:#302840}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#30204b 0,transparent 32%),var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#100d18eF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{max-width:1150px;margin:auto;padding:15px 20px;display:flex;align-items:center;gap:20px;justify-content:space-between}
+.logo{font-weight:900;letter-spacing:1.5px;font-size:19px}.logo span{color:var(--accent)}
+nav{display:flex;gap:18px}nav a{color:var(--muted);text-decoration:none;font-size:14px}nav a:hover{color:white}
+.wrap{max-width:1150px;margin:auto;padding:25px 20px 60px}
+.hero{padding:42px 28px;border:1px solid #44335f;border-radius:24px;background:linear-gradient(115deg,#2c1d43,#171323 70%);display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:center;overflow:hidden}
+.eyebrow{color:#c4b5fd;text-transform:uppercase;font-size:11px;letter-spacing:2px;font-weight:800}
+h1{font-size:clamp(32px,5vw,55px);line-height:1.04;margin:12px 0}.hero p{color:#c5bdd2;max-width:550px;line-height:1.6}
+.hero-art{min-height:180px;display:grid;place-items:center;font-size:90px;background:radial-gradient(circle,#7452a9 0,#35234e 40%,transparent 70%);filter:drop-shadow(0 15px 25px #0008)}
+.searchbar{display:flex;gap:10px;margin:25px 0 20px}.searchbar input{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);color:white;border-radius:13px;padding:15px 16px;font-size:15px;outline:none}.searchbar input:focus{border-color:var(--accent)}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:30px 0 14px}.section-head h2{font-size:22px;margin:0}.section-head small{color:var(--muted)}
+.filters{display:flex;gap:8px;overflow:auto;padding:3px 0 12px}.chip{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;padding:9px 14px;cursor:pointer}.chip.active,.chip:hover{background:#4b3470;border-color:#8b6cc4;color:white}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;overflow:hidden;cursor:pointer;transition:.2s}.card:hover{transform:translateY(-4px);border-color:#71569b}
+.cover{height:205px;display:grid;place-items:center;font-size:54px;position:relative;background:linear-gradient(145deg,var(--c1),var(--c2))}
+.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0907119c,transparent 55%)}
+.cover .genre{position:absolute;z-index:1;left:11px;bottom:10px;background:#100d18c9;border:1px solid #ffffff30;border-radius:20px;padding:5px 9px;font-size:10px}
+.info{padding:13px}.info h3{margin:0 0 6px;font-size:15px}.info p{margin:0;color:var(--muted);font-size:12px;line-height:1.45}.meta{display:flex;justify-content:space-between;margin-top:12px;color:#c7b9e0;font-size:11px}
+.empty{padding:35px;text-align:center;color:var(--muted);background:var(--panel);border-radius:15px;grid-column:1/-1}
+footer{border-top:1px solid var(--line);padding:25px 20px;color:var(--muted);text-align:center;font-size:12px}
+.modal{position:fixed;inset:0;background:#07050bcc;z-index:10;display:none;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.dialog{width:min(680px,100%);max-height:90vh;overflow:auto;background:var(--panel);border:1px solid #594575;border-radius:22px;padding:22px;position:relative}
+.close{position:absolute;right:15px;top:12px;border:0;background:var(--panel2);color:white;border-radius:50%;width:36px;height:36px;font-size:20px;cursor:pointer}
+.detail-top{display:flex;gap:18px;padding-right:30px}.poster{width:125px;min-width:125px;height:165px;border-radius:14px;display:grid;place-items:center;font-size:50px;background:linear-gradient(145deg,var(--c1),var(--c2))}
+.detail-top h2{margin:5px 0 8px}.detail-top p{color:var(--muted);line-height:1.5;font-size:14px}.chapter-list{margin-top:20px}.chapter{display:flex;justify-content:space-between;padding:13px 3px;border-top:1px solid var(--line);font-size:14px;color:#e9e2f5}
+.notice{font-size:12px;color:var(--muted);line-height:1.5;margin-top:15px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{grid-template-columns:1fr}.hero-art{display:none}}
+@media(max-width:580px){nav{display:none}.wrap{padding:18px 14px 45px}.hero{padding:28px 20px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.cover{height:165px}.info{padding:11px}.info h3{font-size:14px}.searchbar{margin-top:18px}.section-head h2{font-size:19px}.detail-top{gap:12px}.poster{width:95px;min-width:95px;height:135px}}
+</style>
+</head>
+<body>
+<header><div class="nav"><div class="logo">WEBTOON <span>NEXUS</span></div><nav><a href="#catalogue">Catalogue</a><a href="#genres">Genres</a><a href="#apropos">À propos</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><div><div class="eyebrow">Ta bibliothèque de récits illustrés</div><h1>Entre dans un autre<br>univers.</h1><p>Explore des histoires d’action, de fantasy, de romance et bien plus. Trouve ton prochain coup de cœur.</p></div><div class="hero-art" aria-hidden="true">✦</div></section>
+<div class="searchbar"><input id="search" type="search" placeholder="Rechercher un titre, un genre..." aria-label="Rechercher un webtoon"></div>
+<section id="genres"><div class="section-head"><h2>Explorer les genres</h2><small id="count"></small></div><div class="filters" id="filters"></div></section>
+<section id="catalogue"><div class="section-head"><h2>Le catalogue</h2><small>Histoires de démonstration</small></div><div class="grid" id="grid"></div></section>
+<section id="apropos" class="notice">WEBTOON NEXUS est une bibliothèque de découverte. Les fiches et titres ci-dessous sont des exemples de démonstration. Ajoute uniquement des œuvres originales, libres de diffusion ou publiées avec l’autorisation de leurs ayants droit.</section>
+</main>
+<footer>WEBTOON NEXUS · Projet de bibliothèque indépendante</footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="dialog"><button class="close" id="close" aria-label="Fermer">×</button><div id="detail"></div></div></div>
+<script>
+const works=[
+{title:"L'Éveil du dernier",genre:"Action",author:"Nexus Studio",chapters:12,emoji:"⚔️",c1:"#54366e",c2:"#17152b",desc:"Dans un royaume où les anciennes portes se réveillent, un apprenti découvre un pouvoir oublié. Une aventure originale pleine de mystères."},
+{title:"Le Royaume des astres",genre:"Fantasy",author:"Atelier Orion",chapters:8,emoji:"🌌",c1:"#294b78",c2:"#17152b",desc:"Une jeune cartographe suit une constellation qui n'apparaît sur aucune carte et découvre un monde caché."},
+{title:"Nos saisons secrètes",genre:"Romance",author:"Plume d'Été",chapters:15,emoji:"🌸",c1:"#a44d78",c2:"#38203f",desc:"Deux élèves passionnés de dessin apprennent à se comprendre au fil de leurs projets et de leurs saisons."},
+{title:"Le Masque de cendre",genre:"Mystère",author:"Studio Minuit",chapters:6,emoji:"🎭",c1:"#56505f",c2:"#17131c",desc:"Dans une ville où chacun porte un masque, une enquête révèle des secrets que personne ne voulait retrouver."},
+{title:"Au-delà du dojo",genre:"Arts martiaux",author:"Kumo Works",chapters:10,emoji:"🥋",c1:"#9b6338",c2:"#2a1b22",desc:"Un jeune pratiquant découvre que la maîtrise demande autant de patience que de courage."},
+{title:"La Forêt des murmures",genre:"Aventure",author:"Lune Rousse",chapters:9,emoji:"🌲",c1:"#386c57",c2:"#172b2b",desc:"Un groupe d'amis s'aventure dans une forêt ancienne pour retrouver une bibliothèque disparue."},
+{title:"Code: Néant",genre:"Science-fiction",author:"Pixel Forge",chapters:7,emoji:"⌁",c1:"#286a80",c2:"#17152b",desc:"Dans une mégalopole futuriste, une mécanicienne reçoit un message venu d'une intelligence inconnue."},
+{title:"Les Ombres du phare",genre:"Horreur",author:"Studio Brume",chapters:5,emoji:"🌑",c1:"#3e425d",c2:"#17131d",desc:"Un phare abandonné recommence à s'allumer. Les habitants du village préfèrent ne pas poser de questions."}
+];
+const genres=["Tous","Action","Fantasy","Romance","Mystère","Arts martiaux","Aventure","Science-fiction","Horreur"];
+let active="Tous";
+const grid=document.getElementById("grid"),search=document.getElementById("search"),filters=document.getElementById("filters"),count=document.getElementById("count");
+function renderFilters(){filters.innerHTML=genres.map(g=>`<button class="chip ${g===active?"active":""}" data-g="${g}">${g}</button>`).join("");filters.querySelectorAll("button").forEach(b=>b.onclick=()=>{active=b.dataset.g;renderFilters();render()})}
+function render(){const q=search.value.trim().toLowerCase();const found=works.filter(w=>(active==="Tous"||w.genre===active)&&(`${w.title} ${w.genre} ${w.author}`).toLowerCase().includes(q));count.textContent=`${found.length} résultat${found.length>1?"s":""}`;grid.innerHTML=found.length?found.map(w=>`<article class="card" tabindex="0" role="button" data-title="${w.title}"><div class="cover" style="--c1:${w.c1};--c2:${w.c2}"><span>${w.emoji}</span><span class="genre">${w.genre}</span></div><div class="info"><h3>${w.title}</h3><p>Par ${w.author}</p><div class="meta"><span>${w.chapters} chapitres</span><span>Voir la fiche →</span></div></div></article>`).join(""):`<div class="empty">Aucun résultat. Essaie un autre titre ou un autre genre.</div>`;grid.querySelectorAll(".card").forEach(c=>{const open=()=>show(works.find(w=>w.title===c.dataset.title));c.onclick=open;c.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}}})}
+function show(w){document.getElementById("detail").innerHTML=`<div class="detail-top"><div class="poster" style="--c1:${w.c1};--c2:${w.c2}">${w.emoji}</div><div><div class="eyebrow">${w.genre}</div><h2 id="modalTitle">${w.title}</h2><p>Par ${w.author}<br>${w.desc}</p></div></div><div class="chapter-list"><h3>Chapitres disponibles</h3>${Array.from({length:w.chapters},(_,i)=>`<div class="chapter"><span>Chapitre ${i+1}</span><span>Contenu à ajouter</span></div>`).join("")}</div><p class="notice">Cette fiche est un modèle. Ajoute ici les chapitres de tes propres créations ou les contenus dont tu possèdes les droits de diffusion.</p>`;document.getElementById("modal").classList.add("show")}
+search.addEventListener("input",render);document.getElementById("close").onclick=()=>document.getElementById("modal").classList.remove("show");document.getElementById("modal").onclick=e=>{if(e.target.id==="modal")e.currentTarget.classList.remove("show")};document.addEventListener("keydown",e=>{if(e.key==="Escape")document.getElementById("modal").classList.remove("show")});
+renderFilters();render();
+</script>
+</body></html>
